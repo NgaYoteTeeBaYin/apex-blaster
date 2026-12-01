@@ -202,14 +202,14 @@
 <div id="alert-overlay"></div>
 
 <div id="game-hud" class="hud">
-Stage: <span id="stage">1</span> | Wave: <span id="wave">1</span> | Score: <span id="score">0</span><br>
-Scrap Cache: <span id="scrap-count" style="color:#e5ad24">0</span> | Boss HP: <span id="bosshp">-</span><br>
-Loadout: <span id="loadout-display" class="weapon-active">Standard Cannons</span><br>
-Ultimate System: <span id="bomb-status">READY</span>
+<span id="lbl-stage">Stage</span>: <span id="stage">1</span> | <span id="lbl-wave">Wave</span>: <span id="wave">1</span> | <span id="lbl-score">Score</span>: <span id="score">0</span><br>
+<span id="lbl-scrap">Scrap Cache</span>: <span id="scrap-count" style="color:#e5ad24">0</span> | <span id="lbl-bosshp">Boss HP</span>: <span id="bosshp">-</span><br>
+<span id="lbl-loadout">Loadout</span>: <span id="loadout-display" class="weapon-active">Standard Cannons</span><br>
+<span id="lbl-ultimate">Ultimate System</span>: <span id="bomb-status">READY</span>
 <div class="vitals-container">
-  <div style="font-size:10px; color:#00e5ff; margin-bottom:1px;">DEFENSIVE SHIELD MATRIX</div>
+  <div id="lbl-shield" style="font-size:10px; color:#00e5ff; margin-bottom:1px;">DEFENSIVE SHIELD MATRIX</div>
   <div class="bar-bg"><div id="shield-bar" class="shield-fill"></div></div>
-  <div style="font-size:10px; color:#00ff66; margin-bottom:1px;">STRUCTURAL HULL INTEGRITY</div>
+  <div id="lbl-hull" style="font-size:10px; color:#00ff66; margin-bottom:1px;">STRUCTURAL HULL INTEGRITY</div>
   <div class="bar-bg"><div id="hull-bar" class="hull-fill"></div></div>
 </div>
 </div>
@@ -218,57 +218,61 @@ Ultimate System: <span id="bomb-status">READY</span>
 
 <div class="center" id="menu">
   <h1>APEX BLASTER</h1>
-  <div class="subtitle">Tactical Space Engine</div>
-  <button onclick="startGame()">Launch Mission</button>
+  <div class="subtitle" id="menu-subtitle">Tactical Space Engine</div>
+  <div style="margin-bottom: 25px;">
+    <button id="btn-lang-en" onclick="setLang('en')" style="padding: 8px 20px; font-size: 13px;">ENGLISH</button>
+    <button id="btn-lang-ja" onclick="setLang('ja')" style="padding: 8px 20px; font-size: 13px;">日本語</button>
+  </div>
+  <button id="btn-launch" onclick="startGame()">Launch Mission</button>
   <div class="controls-panel">
-    <div class="controls-title">System Mechanics Matrix</div>
-    <div class="control-row"><span>Move Craft</span> <span class="key">WASD / Keys</span></div>
-    <div class="control-row"><span>Space Bomb</span> <span class="key">Spacebar</span></div>
-    <div class="control-row"><span>Upgrades</span> <span style="color:lime">🟢 Spread</span> | <span style="color:gold">🟡 Rockets</span> | <span style="color:cyan">🔵 Overdrive</span></div>
+    <div class="controls-title" id="controls-title">System Mechanics Matrix</div>
+    <div class="control-row"><span id="ctl-move">Move Craft</span> <span class="key" id="ctl-movekeys">WASD / Keys</span></div>
+    <div class="control-row"><span id="ctl-bomb">Space Bomb</span> <span class="key" id="ctl-bombkey">Spacebar</span></div>
+    <div class="control-row"><span id="ctl-upgrades">Upgrades</span> <span style="color:lime" id="up-spread">🟢 Spread</span> | <span style="color:gold" id="up-rockets">🟡 Rockets</span> | <span style="color:cyan" id="up-overdrive">🔵 Overdrive</span></div>
   </div>
 </div>
 
 <div class="center" id="shop-window">
   <h1>DRYCOCK STATION</h1>
-  <div class="subtitle" style="color: #e5ad24; letter-spacing: 3px;">Tactical Refit Window</div>
-  <div class="shop-scrap-header">AVAILABLE SCRAP RESERVES: <span id="shop-scrap-display">0</span></div>
+  <div class="subtitle" id="shop-subtitle" style="color: #e5ad24; letter-spacing: 3px;">Tactical Refit Window</div>
+  <div class="shop-scrap-header"><span id="shop-scrap-label">AVAILABLE SCRAP RESERVES</span>: <span id="shop-scrap-display">0</span></div>
   
   <div class="shop-grid">
     <div class="shop-item">
       <div class="item-info">
-        <div class="item-title">Reinforced Titanium Hull</div>
-        <div class="item-desc">Increases max hull integrity capacity (+25 Max HP)</div>
-        <div class="item-current">Current Max: <span id="cur-hp">100</span> HP</div>
+        <div class="item-title" id="it1-title">Reinforced Titanium Hull</div>
+        <div class="item-desc" id="it1-desc">Increases max hull integrity capacity (+25 Max HP)</div>
+        <div class="item-current"><span id="it1-cur">Current Max</span>: <span id="cur-hp">100</span> HP</div>
       </div>
       <button class="buy-btn" id="btn-upgrade-hp" onclick="buyUpgrade('hp', 25)">25 Scrap</button>
     </div>
     <div class="shop-item">
       <div class="item-info">
-        <div class="item-title">Nano-Shield Overclock</div>
-        <div class="item-desc">Boosts maximum defensive shield capacity (+25 Max Shield)</div>
-        <div class="item-current">Current Max: <span id="cur-shield">50</span> SP</div>
+        <div class="item-title" id="it2-title">Nano-Shield Overclock</div>
+        <div class="item-desc" id="it2-desc">Boosts maximum defensive shield capacity (+25 Max Shield)</div>
+        <div class="item-current"><span id="it2-cur">Current Max</span>: <span id="cur-shield">50</span> SP</div>
       </div>
       <button class="buy-btn" id="btn-upgrade-shield" onclick="buyUpgrade('shield', 30)">30 Scrap</button>
     </div>
     <div class="shop-item">
       <div class="item-info">
-        <div class="item-title">Weapon Capacitor Expansion</div>
-        <div class="item-desc">Extends the run-time duration of matrix power-ups (+3 seconds)</div>
-        <div class="item-current">Current Duration: <span id="cur-duration">10</span>s</div>
+        <div class="item-title" id="it3-title">Weapon Capacitor Expansion</div>
+        <div class="item-desc" id="it3-desc">Extends the run-time duration of matrix power-ups (+3 seconds)</div>
+        <div class="item-current"><span id="it3-cur">Current Duration</span>: <span id="cur-duration">10</span><span id="dur-unit">s</span></div>
       </div>
       <button class="buy-btn" id="btn-upgrade-duration" onclick="buyUpgrade('duration', 20)">20 Scrap</button>
     </div>
     <div class="shop-item">
       <div class="item-info">
-        <div class="item-title">Automated Scrap Magnet</div>
-        <div class="item-desc">Widens the gravity pull radius for trailing debris (+50 range)</div>
-        <div class="item-current">Current Range: <span id="cur-magnet">150</span>px</div>
+        <div class="item-title" id="it4-title">Automated Scrap Magnet</div>
+        <div class="item-desc" id="it4-desc">Widens the gravity pull radius for trailing debris (+50 range)</div>
+        <div class="item-current"><span id="it4-cur">Current Range</span>: <span id="cur-magnet">150</span>px</div>
       </div>
       <button class="buy-btn" id="btn-upgrade-magnet" onclick="buyUpgrade('magnet', 15)">15 Scrap</button>
     </div>
   </div>
   
-  <button onclick="closeShopAndNextLevel()" style="border-color: #00ff66; color: #00ff66; box-shadow: 0 0 15px rgba(0, 255, 102, 0.2);">Resume Operations</button>
+  <button id="btn-resume" onclick="closeShopAndNextLevel()" style="border-color: #00ff66; color: #00ff66; box-shadow: 0 0 15px rgba(0, 255, 102, 0.2);">Resume Operations</button>
 </div>
 
 <canvas id="game"></canvas>
@@ -283,6 +287,119 @@ function resizeCanvas() {
 }
 resizeCanvas();
 window.addEventListener('resize', resizeCanvas);
+
+// --- LANGUAGE SYSTEM (EN / JA) ---
+let lang = 'en';
+const STRINGS = {
+  en: {
+    stage: "Stage", wave: "Wave", score: "Score", scrapCache: "Scrap Cache", bossHp: "Boss HP",
+    loadout: "Loadout", ultimate: "Ultimate System",
+    shield: "DEFENSIVE SHIELD MATRIX", hull: "STRUCTURAL HULL INTEGRITY",
+    subtitle: "Tactical Space Engine", launch: "Launch Mission",
+    controlsTitle: "System Mechanics Matrix", move: "Move Craft", moveKeys: "WASD / Keys",
+    bomb: "Space Bomb", bombKey: "Spacebar", upgrades: "Upgrades",
+    spread: "Spread", rockets: "Rockets", overdrive: "Overdrive",
+    shopSubtitle: "Tactical Refit Window", scrapReserves: "AVAILABLE SCRAP RESERVES",
+    it1t: "Reinforced Titanium Hull", it1d: "Increases max hull integrity capacity (+25 Max HP)",
+    it2t: "Nano-Shield Overclock", it2d: "Boosts maximum defensive shield capacity (+25 Max Shield)",
+    it3t: "Weapon Capacitor Expansion", it3d: "Extends the run-time duration of matrix power-ups (+3 seconds)",
+    it4t: "Automated Scrap Magnet", it4d: "Widens the gravity pull radius for trailing debris (+50 range)",
+    curMax: "Current Max", curDur: "Current Duration", curRange: "Current Range",
+    secUnit: "s", scrapUnit: "Scrap", resume: "Resume Operations",
+    bossDetect: "BOSS DETECTION",
+    wStandard: "Standard Cannons", wSpread: "Plasma Spread", wRocket: "Heavy Rockets", wOverdrive: "Chronos Overdrive",
+    readySpace: "READY (SPACE)", ready: "READY",
+    wave2: "WAVE 2: ELITE FORCES DEPLOYED",
+    alarm: "\u26a0\ufe0f ALARM: {name} INBOUND \u26a0\ufe0f",
+    warning: "\u26a0\ufe0f WARNING: {name} INBOUND \u26a0\ufe0f",
+    shieldsOff: "BOSS SYSTEMS COMPROMISED: SHIELDS OFFLINE",
+    retaliation: "{name}: RETALIATION PROTOCOLS ENGAGED",
+    overdriveAlert: "{name}: SYSTEM OVERDRIVE ACTIVE",
+    immune: "IMMUNE MECHANISM ACTIVE", warhead: "WARHEAD READY",
+    shieldDmg: "SHIELD DAMAGE", hullBreak: "CRITICAL HULL BREAK",
+    weaponExpired: "WEAPON EXPIRED", plusScrap: "+1 SCRAP",
+    matrix: "{type} MATRIX CONNECTED",
+    failed: "MISSION FAILED", overwhelmed: "Vessel Overwhelmed",
+    cryptScore: "Data Crypt Score", scrapLost: "Scrap Lost to Vacuum", redeploy: "Re-Deploy Matrix",
+    bossSub1: "Heavy Dreadnought Class", bossSub2: "Quantum Phase Interceptor",
+    bossSub3: "Hive-Mind Carrier Core", bossSub4: "Doomsday Engine Matrix"
+  },
+  ja: {
+    stage: "ステージ", wave: "ウェーブ", score: "スコア", scrapCache: "スクラップ", bossHp: "ボスHP",
+    loadout: "武器", ultimate: "必殺技",
+    shield: "防御シールド", hull: "船体",
+    subtitle: "タクティカル・スペースエンジン", launch: "ミッション開始",
+    controlsTitle: "操作方法", move: "移動", moveKeys: "WASD / 矢印キー",
+    bomb: "スペースボム", bombKey: "スペースキー", upgrades: "パワーアップ",
+    spread: "スプレッド", rockets: "ロケット", overdrive: "オーバードライブ",
+    shopSubtitle: "アップグレード・ショップ", scrapReserves: "使えるスクラップ",
+    it1t: "チタン船体 強化", it1d: "船体の最大HPが増えます（+25）",
+    it2t: "シールド強化", it2d: "シールドの最大値が増えます（+25）",
+    it3t: "武器コンデンサ拡張", it3d: "パワーアップの時間が長くなります（+3秒）",
+    it4t: "スクラップ・マグネット", it4d: "スクラップを引き寄せる範囲が広くなります（+50）",
+    curMax: "現在の最大値", curDur: "現在の時間", curRange: "現在の範囲",
+    secUnit: "秒", scrapUnit: "スクラップ", resume: "次のステージへ",
+    bossDetect: "ボス接近",
+    wStandard: "通常キャノン", wSpread: "プラズマ・スプレッド", wRocket: "ヘビーロケット", wOverdrive: "クロノス・オーバードライブ",
+    readySpace: "使用可能（スペース）", ready: "使用可能",
+    wave2: "ウェーブ2：エリート部隊 出現",
+    alarm: "\u26a0\ufe0f 警告：{name} 接近中 \u26a0\ufe0f",
+    warning: "\u26a0\ufe0f 警告：{name} 接近中 \u26a0\ufe0f",
+    shieldsOff: "ボスの防御システム ダウン：シールド停止",
+    retaliation: "{name}：反撃モード 起動",
+    overdriveAlert: "{name}：オーバードライブ 起動",
+    immune: "ダメージ無効化中", warhead: "ボム使用可能",
+    shieldDmg: "シールド ダメージ", hullBreak: "船体 深刻なダメージ",
+    weaponExpired: "武器の効果 終了", plusScrap: "+1 スクラップ",
+    matrix: "{type} マトリクス接続",
+    failed: "ミッション失敗", overwhelmed: "船体が限界を超えました",
+    cryptScore: "スコア", scrapLost: "失ったスクラップ", redeploy: "もう一度挑戦",
+    bossSub1: "大型ドレッドノート級", bossSub2: "量子フェーズ迎撃機",
+    bossSub3: "ハイヴマインド空母コア", bossSub4: "終末エンジン・マトリクス"
+  }
+};
+function t(key) { return (STRINGS[lang] && STRINGS[lang][key]) || STRINGS.en[key] || key; }
+function typeLabel(type) {
+  if (lang === 'ja') return type === 'spread' ? 'スプレッド' : type === 'rocket' ? 'ロケット' : 'オーバードライブ';
+  return type.toUpperCase();
+}
+function setLang(l) { lang = l; applyLang(); }
+function setText(id, txt) { const el = document.getElementById(id); if (el) el.innerText = txt; }
+function applyLang() {
+  document.documentElement.lang = lang === 'ja' ? 'ja' : 'en';
+  setText('lbl-stage', t('stage')); setText('lbl-wave', t('wave')); setText('lbl-score', t('score'));
+  setText('lbl-scrap', t('scrapCache')); setText('lbl-bosshp', t('bossHp'));
+  setText('lbl-loadout', t('loadout')); setText('lbl-ultimate', t('ultimate'));
+  setText('lbl-shield', t('shield')); setText('lbl-hull', t('hull'));
+  setText('menu-subtitle', t('subtitle')); setText('btn-launch', t('launch'));
+  setText('controls-title', t('controlsTitle'));
+  setText('ctl-move', t('move')); setText('ctl-movekeys', t('moveKeys'));
+  setText('ctl-bomb', t('bomb')); setText('ctl-bombkey', t('bombKey'));
+  setText('ctl-upgrades', t('upgrades'));
+  setText('up-spread', '\u{1F7E2} ' + t('spread')); setText('up-rockets', '\u{1F7E1} ' + t('rockets')); setText('up-overdrive', '\u{1F535} ' + t('overdrive'));
+  setText('shop-subtitle', t('shopSubtitle')); setText('shop-scrap-label', t('scrapReserves'));
+  setText('it1-title', t('it1t')); setText('it1-desc', t('it1d'));
+  setText('it2-title', t('it2t')); setText('it2-desc', t('it2d'));
+  setText('it3-title', t('it3t')); setText('it3-desc', t('it3d'));
+  setText('it4-title', t('it4t')); setText('it4-desc', t('it4d'));
+  setText('it1-cur', t('curMax')); setText('it2-cur', t('curMax'));
+  setText('it3-cur', t('curDur')); setText('it4-cur', t('curRange'));
+  setText('dur-unit', t('secUnit'));
+  setText('btn-upgrade-hp', '25 ' + t('scrapUnit'));
+  setText('btn-upgrade-shield', '30 ' + t('scrapUnit'));
+  setText('btn-upgrade-duration', '20 ' + t('scrapUnit'));
+  setText('btn-upgrade-magnet', '15 ' + t('scrapUnit'));
+  setText('btn-resume', t('resume'));
+  const bEn = document.getElementById('btn-lang-en'), bJa = document.getElementById('btn-lang-ja');
+  if (bEn && bJa) {
+    bEn.style.background = lang === 'en' ? '#00e5ff' : 'transparent';
+    bEn.style.color = lang === 'en' ? '#000' : '#00e5ff';
+    bJa.style.background = lang === 'ja' ? '#00e5ff' : 'transparent';
+    bJa.style.color = lang === 'ja' ? '#000' : '#00e5ff';
+  }
+  if (typeof updateHUD === 'function') updateHUD();
+}
+
 
 // System Setup
 let ship = null;
@@ -418,22 +535,22 @@ function updateHUD() {
   if (!elStage || !elWave || !elScore || !elScrap || !elWeapon || !elBossHp || !elBomb) return;
 
   elStage.innerText = currentStage;
-  elWave.innerText = currentWave === 3 ? "BOSS DETECTION" : currentWave;
+  elWave.innerText = currentWave === 3 ? t('bossDetect') : currentWave;
   elScore.innerText = score;
   elScrap.innerText = totalScrap;
   elBossHp.innerText = boss ? Math.ceil(boss.hp) : "-";
   
-  let txt = "Standard Cannons";
-  if (activeWeapon === "spread") txt = `🟩 Plasma Spread (${Math.ceil(weaponTimer/60)}s)`;
-  if (activeWeapon === "rocket") txt = `🟡 Heavy Rockets (${Math.ceil(weaponTimer/60)}s)`;
-  if (activeWeapon === "overdrive") txt = `🔵 Chronos Overdrive (${Math.ceil(weaponTimer/60)}s)`;
+  let txt = t('wStandard');
+  if (activeWeapon === "spread") txt = `🟩 ${t('wSpread')} (${Math.ceil(weaponTimer/60)}${t('secUnit')})`;
+  if (activeWeapon === "rocket") txt = `🟡 ${t('wRocket')} (${Math.ceil(weaponTimer/60)}${t('secUnit')})`;
+  if (activeWeapon === "overdrive") txt = `🔵 ${t('wOverdrive')} (${Math.ceil(weaponTimer/60)}${t('secUnit')})`;
   elWeapon.innerText = txt;
 
   if (bombReady) {
-    elBomb.innerText = "READY (SPACE)"; elBomb.style.color = "#00e5ff";
+    elBomb.innerText = t('readySpace'); elBomb.style.color = "#00e5ff";
   } else {
     let rem = Math.ceil((bombCooldownTime - (Date.now() - lastBombTime)) / 1000);
-    elBomb.innerText = rem > 0 ? rem + "s" : "READY";
+    elBomb.innerText = rem > 0 ? rem + t('secUnit') : t('ready');
     elBomb.style.color = "#ff0055";
   }
 
@@ -576,7 +693,7 @@ function checkWaveProgression() {
     waveKillCount = 0; currentWave++;
     if (currentWave === 2) {
       waveTargetKills = 22; 
-      triggerPhaseFlash("WAVE 2: ELITE FORCES DEPLOYED", "rgba(255, 100, 0, 0.2)");
+      triggerPhaseFlash(t('wave2'), "rgba(255, 100, 0, 0.2)");
     } else if (currentWave === 3) {
       warningTimer = 240; 
     }
@@ -650,7 +767,7 @@ function spawnBoss() {
   
   spiralAngle = 0;
 
-  triggerPhaseFlash(`⚠️ ALARM: ${boss.name} INBOUND ⚠️`, boss.color + "44");
+  triggerPhaseFlash(t('alarm').replace('{name}', boss.name), boss.color + "44");
 
   bossShootTimer = setInterval(() => {
     if (!gameRunning || !boss || !ship || boss.y < boss.targetY - 10) return;
@@ -781,11 +898,11 @@ function triggerSpaceBomb() {
     if (!boss.dronesActive) { 
       boss.hp -= 300; boss.flashFrames = 8; boss.flashType = "damage"; 
     } else { 
-      createPopText(boss.x, boss.y, "IMMUNE MECHANISM ACTIVE", "#00e5ff"); 
+      createPopText(boss.x, boss.y, t('immune'), "#00e5ff"); 
     }
   }
   updateHUD(); checkWaveProgression();
-  setTimeout(() => { bombReady = true; if(gameRunning && ship) { createPopText(ship.x, ship.y, "WARHEAD READY", "#00e5ff"); } }, bombCooldownTime);
+  setTimeout(() => { bombReady = true; if(gameRunning && ship) { createPopText(ship.x, ship.y, t('warhead'), "#00e5ff"); } }, bombCooldownTime);
 }
 
 function autoShoot(){
@@ -803,12 +920,12 @@ function takePlayerDamage(amount = 20) {
   if (ship.shield > 0) {
     ship.shield -= amount;
     createExplosion(ship.x, ship.y, "#00e5ff", 8, 3);
-    createPopText(ship.x, ship.y - 25, `SHIELD DAMAGE`, "#00e5ff");
+    createPopText(ship.x, ship.y - 25, t('shieldDmg'), "#00e5ff");
     if (ship.shield < 0) { ship.hp += ship.shield; ship.shield = 0; }
   } else {
     ship.hp -= amount;
     createExplosion(ship.x, ship.y, "#ff3300", 14, 4);
-    createPopText(ship.x, ship.y - 25, `CRITICAL HULL BREAK`, "#ff0055");
+    createPopText(ship.x, ship.y - 25, t('hullBreak'), "#ff0055");
     if (ship.hp <= 0) { ship.hp = 0; gameOver(); return; }
   }
   updateHUD();
@@ -848,7 +965,7 @@ function update(){
 
   if (activeWeapon !== "normal") {
     weaponTimer--;
-    if (weaponTimer <= 0) { activeWeapon = "normal"; createPopText(ship.x, ship.y, "WEAPON EXPIRED", "#aaa"); }
+    if (weaponTimer <= 0) { activeWeapon = "normal"; createPopText(ship.x, ship.y, t('weaponExpired'), "#aaa"); }
     updateHUD();
   }
 
@@ -893,7 +1010,7 @@ function update(){
     
     if (dist < 22) {
       totalScrap += 1;
-      createPopText(s.x, s.y, "+1 SCRAP", "#e5ad24");
+      createPopText(s.x, s.y, t('plusScrap'), "#e5ad24");
       scrapArray.splice(index, 1);
       updateHUD();
     }
@@ -955,7 +1072,7 @@ function update(){
     if(ship && Math.hypot(p.x - ship.x, p.y - ship.y) < 25){
       activeWeapon = p.type; 
       weaponTimer = playerWeaponDuration; 
-      createPopText(p.x, p.y, p.type.toUpperCase() + " MATRIX CONNECTED", "#00ffea");
+      createPopText(p.x, p.y, t('matrix').replace('{type}', typeLabel(p.type)), "#00ffea");
       updateHUD(); powerUps.splice(i, 1);
     }
   }
@@ -1000,7 +1117,7 @@ function update(){
           shieldDrones.splice(sdi, 1); score += 20;
           if (boss) {
             boss.dronesActive = (shieldDrones.length > 0);
-            if (!boss.dronesActive) triggerPhaseFlash("BOSS SYSTEMS COMPROMISED: SHIELDS OFFLINE", "rgba(0, 229, 255, 0.2)");
+            if (!boss.dronesActive) triggerPhaseFlash(t('shieldsOff'), "rgba(0, 229, 255, 0.2)");
           }
         }
         break;
@@ -1114,14 +1231,14 @@ function update(){
     // 2. Multi-Phase Mitigation Updates
     if(hpPercent < 0.75 && !boss.dronesSpawned) {
       boss.phase = 2; boss.dronesSpawned = true; boss.dronesActive = true;
-      triggerPhaseFlash(`${boss.name}: RETALIATION PROTOCOLS ENGAGED`, "rgba(255, 0, 85, 0.2)");
+      triggerPhaseFlash(t('retaliation').replace('{name}', boss.name), "rgba(255, 0, 85, 0.2)");
       
       shieldDrones.push({ slot: 0, x: boss.x - 130, y: boss.y + 35, radius: 16, hp: 160 * currentStage, maxHp: 160 * currentStage, flashFrames: 0 });
       shieldDrones.push({ slot: 1, x: boss.x + 130, y: boss.y + 35, radius: 16, hp: 160 * currentStage, maxHp: 160 * currentStage, flashFrames: 0 });
     }
     if(hpPercent <= 0.35 && boss.phase === 2) {
       boss.phase = 3;
-      triggerPhaseFlash(`${boss.name}: SYSTEM OVERDRIVE ACTIVE`, "rgba(255, 100, 0, 0.25)");
+      triggerPhaseFlash(t('overdriveAlert').replace('{name}', boss.name), "rgba(255, 100, 0, 0.25)");
     }
 
     if (boss.phase === 3 && Math.random() < 0.3) {
@@ -1428,13 +1545,13 @@ function draw(){
       ctx.shadowBlur = 35; 
       ctx.shadowColor = nextCfg.color; 
       ctx.textAlign = "center";
-      ctx.fillText(`⚠️ WARNING: ${nextCfg.name} INBOUND ⚠️`, canvas.width / 2, canvas.height / 2.6);
+      ctx.fillText(t('warning').replace('{name}', nextCfg.name), canvas.width / 2, canvas.height / 2.6);
       
       ctx.font = "bold 18px 'Segoe UI'"; 
       ctx.fillStyle = "#ffffff"; 
       ctx.shadowBlur = 15; 
       ctx.shadowColor = "#00e5ff";
-      ctx.fillText(nextCfg.subtitle.toUpperCase(), canvas.width / 2, canvas.height / 2.6 + 45);
+      ctx.fillText(lang === 'ja' ? t('bossSub' + nextTierKey) : nextCfg.subtitle.toUpperCase(), canvas.width / 2, canvas.height / 2.6 + 45);
       
       ctx.strokeStyle = nextCfg.color; 
       ctx.lineWidth = 6; 
@@ -1511,11 +1628,11 @@ function gameOver(){
   setTimeout(() => { menu.style.opacity = 1; menu.style.transform = "translate(-50%, -50%) scale(1)"; }, 50);
   
   menu.innerHTML = `
-    <h1>MISSION FAILED</h1>
-    <div class="subtitle" style="color:#ff0055">Vessel Overwhelmed</div>
-    <p style="font-family:monospace; font-size:16px; margin-bottom:15px;">Data Crypt Score: <span style="color:#00e5ff">${score}</span></p>
-    <p style="font-family:monospace; font-size:16px; margin-bottom:30px;">Scrap Lost to Vacuum: <span style="color:#e5ad24">${totalScrap}</span></p>
-    <button onclick='startGame()'>Re-Deploy Matrix</button>
+    <h1>${t('failed')}</h1>
+    <div class="subtitle" style="color:#ff0055">${t('overwhelmed')}</div>
+    <p style="font-family:monospace; font-size:16px; margin-bottom:15px;">${t('cryptScore')}: <span style="color:#00e5ff">${score}</span></p>
+    <p style="font-family:monospace; font-size:16px; margin-bottom:30px;">${t('scrapLost')}: <span style="color:#e5ad24">${totalScrap}</span></p>
+    <button onclick='startGame()'>${t('redeploy')}</button>
   `;
 }
 
@@ -1524,6 +1641,7 @@ function loop(){
   draw(); 
   requestAnimationFrame(loop); 
 }
+applyLang();
 loop();
 </script>
 </body>
