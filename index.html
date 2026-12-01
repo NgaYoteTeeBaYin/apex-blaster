@@ -949,7 +949,7 @@ function update(){
   if (phaseAlertAlpha > 0) phaseAlertAlpha -= 0.012;
 
   if (Date.now() - ship.lastHitTime > 4000 && ship.shield < ship.maxShield) {
-    ship.shield += 0.25; 
+    ship.shield += 0.08; // about 5 shield per second — full shield takes ~10s of not getting hit
     if (ship.shield > ship.maxShield) ship.shield = ship.maxShield;
     updateHUD();
   }
