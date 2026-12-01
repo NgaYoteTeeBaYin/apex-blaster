@@ -5,7 +5,9 @@ HTML / CSS / JavaScriptだけで作りました。ライブラリは使ってい
 
 ## 遊び方
 
-`index.html` をブラウザで開くだけで遊べます。
+ブラウザですぐに遊べます → https://ngayoteebayin.github.io/apex-blaster/
+
+（`index.html` をダウンロードしてブラウザで開いても遊べます）
 
 ## ゲームの内容
 
