@@ -5,7 +5,7 @@ HTML / CSS / JavaScriptだけで作りました。ライブラリは使ってい
 
 ## 遊び方
 
-ブラウザですぐに遊べます → https://ngayoteebayin.github.io/apex-blaster/
+ブラウザですぐに遊べます → https://ngayoteteebayin.github.io/apex-blaster/
 
 （`index.html` をダウンロードしてブラウザで開いても遊べます）
 
