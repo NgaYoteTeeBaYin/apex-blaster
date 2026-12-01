@@ -935,11 +935,7 @@ addEventListener("keydown", e => { keys[e.code] = true; if (e.code === "Space" &
 addEventListener("keyup", e => keys[e.code] = false);
 
 function update(){
- 
-  if (ship) {
-    ship.hp = playerMaxHp;
-    ship.shield = playerMaxShield;
-  }
+
   if (!gameRunning) {
     stars.forEach(s => { s.y += s.speed * 0.2; if(s.y > canvas.height) s.y = 0; });
     return; 
